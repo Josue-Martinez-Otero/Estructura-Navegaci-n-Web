@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ECONOMOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-white">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+
+      <!-- LOGO -->
+      <a href="/" class="flex items-center">
+        <img src="/images/Captura de pantalla 2026-01-13 165151.png" alt="ECONOMOS" class="h-16">
+      </a>
+
+      <!-- MENU DESKTOP -->
+      <div class="hidden md:flex items-center space-x-1">
+
+        <!-- ITEM -->
+        <div class="relative group">
+          <a href="/eventos"
+             class="px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1 text-gray-700 hover:bg-gray-100">
+            Eventos <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+
+          <div class="absolute top-full left-0 mt-1 w-64 bg-white rounded-md shadow-lg py-1 border hidden group-hover:block">
+            <a href="/eventos/calendario" class="block px-4 py-2 text-sm hover:bg-gray-100">Calendario de Eventos</a>
+            <a href="/eventos/pasados" class="block px-4 py-2 text-sm hover:bg-gray-100">Eventos Pasados</a>
+            <a href="/eventos/registro" class="block px-4 py-2 text-sm hover:bg-gray-100">Registro de Evento</a>
+          </div>
+        </div>
+
+        <!-- TIENDA -->
+        <div class="relative group">
+          <a href="/tienda"
+             class="px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1 text-gray-700 hover:bg-gray-100">
+            Tienda <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+
+          <div class="absolute top-full left-0 mt-1 w-64 bg-white rounded-md shadow-lg py-1 border hidden group-hover:block">
+            <a href="/tienda/productos" class="block px-4 py-2 text-sm hover:bg-gray-100">Productos</a>
+            <a href="/tienda/carrito" class="block px-4 py-2 text-sm hover:bg-gray-100">Carrito de Compras</a>
+            <a href="/tienda/buscar" class="block px-4 py-2 text-sm hover:bg-gray-100">Buscar Productos</a>
+          </div>
+        </div>
+
+        <!-- COMUNIDAD -->
+        <div class="relative group">
+          <a href="/comunidad"
+             class="px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1 text-gray-700 hover:bg-gray-100">
+            Comunidad <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </a>
+
+          <div class="absolute top-full left-0 mt-1 w-72 bg-white rounded-md shadow-lg py-1 border hidden group-hover:block">
+            <a href="/comunidad/idea-del-eco" class="block px-4 py-2 text-sm hover:bg-gray-100">Nuestra Filosofía</a>
+            <a href="/comunidad/historia-del-eco" class="block px-4 py-2 text-sm hover:bg-gray-100">Historia de ECONOMOS</a>
+            <a href="/comunidad/historia-del-pais" class="block px-4 py-2 text-sm hover:bg-gray-100">Nuestra Historia</a>
+            <a href="/comunidad/cuestionarios" class="block px-4 py-2 text-sm hover:bg-gray-100">Reseñas de Clientes</a>
+          </div>
+        </div>
+
+        <!-- GALERÍA -->
+        <a href="/galeria" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100">
+          Galería
+        </a>
+
+        <!-- BLOG -->
+        <a href="/blog" class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100">
+          Blog
+        </a>
+      </div>
+
+      <!-- DERECHA -->
+      <div class="flex items-center space-x-4">
+
+        <!-- USUARIO -->
+        <div class="relative group">
+          <button class="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-gray-100">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span class="hidden lg:inline text-sm font-medium">María</span>
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+
+          <div class="absolute top-full right-0 mt-1 w-64 bg-white rounded-md shadow-lg py-1 border hidden group-hover:block">
+            <div class="px-4 py-2">
+              <div class="font-semibold">María López</div>
+              <div class="text-xs text-gray-500">maria@email.com</div>
+            </div>
+            <div class="border-t my-1"></div>
+            <a href="/cuenta/perfil" class="block px-4 py-2 text-sm hover:bg-gray-100">Mi Perfil</a>
+            <a href="/cuenta/pedidos" class="block px-4 py-2 text-sm hover:bg-gray-100">Mis Pedidos</a>
+            <div class="border-t my-1"></div>
+            <button class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Cerrar Sesión
+            </button>
+          </div>
+        </div>
+
+        <!-- CARRITO -->
+        <a href="/tienda/carrito"
+           class="flex items-center gap-2 px-3 py-2 rounded-md bg-purple-600 text-white hover:bg-purple-700">
+          <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+          <span class="hidden lg:inline text-sm font-medium">Carrito</span>
+          <span class="bg-pink-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+            2
+          </span>
+        </a>
+
+      </div>
+
+      <!-- MOBILE BUTTON -->
+      <button class="md:hidden p-2 rounded-md hover:bg-gray-100">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

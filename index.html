@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ECONOMOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-20">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center">
+          <img src="images/logos.png" alt="ECONOMOS" class="h-14">
+        </a>
+
+        <!-- Links -->
+        <div class="hidden md:flex space-x-6 text-gray-700 font-medium">
+          <a href="eventos.html" class="hover:text-purple-600">Eventos</a>
+          <a href="tienda.html" class="hover:text-purple-600">Tienda</a>
+          <a href="comunidad.html" class="hover:text-purple-600">Comunidad</a>
+          <a href="productos.html" class="hover:text-purple-600">Productos</a>
+          <a href="recursos.html" class="hover:text-purple-600">Recursos</a>
+          <a href="galeria.html" class="hover:text-purple-600">Galería</a>
+          <a href="blog.html" class="hover:text-purple-600">Blog</a>
+        </div>
+    <!-- BUSCADOR -->
+      <div class="relative hidden md:block w-72">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar en ECONOMOS..."
+          class="w-full pl-4 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm"
+        />
+        <!-- BOTÓN LUPA (AGREGADO) -->
+          <button
+            id="searchButton"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-purple-600"
+            title="Buscar"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        <!-- Resultados del buscador -->
+        <div
+          id="searchResults"
+          class="absolute left-0 right-0 mt-2 bg-white border rounded-lg shadow-lg hidden z-50"
+        ></div>
+      </div>
+      
+        <!-- Right -->
+        <div class="flex items-center gap-4">
+          <a href="cuenta.html" class="text-gray-700 hover:text-purple-600">
+            Usuario
+          </a>
+
+          <a href="carrito.html"
+             class="bg-purple-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-purple-700 transition">
+            🛒 Carrito
+            <span class="bg-pink-500 px-2 rounded-full text-sm">2</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <img src="images/logos.png" alt="ECONOMOS" class="h-24 mx-auto mb-6">
+      <h1 class="text-5xl font-bold mb-4">Bienvenido a ECONOMOS</h1>
+      <p class="text-xl text-blue-100 mb-2">
+        Tu destino para productos premium con la mejor relación calidad-precio
+      </p>
+      <p class="text-lg text-blue-50 mb-8">
+        Envío gratis en compras superiores a $100
+      </p>
+      <a href="tienda.html"
+         class="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 shadow-lg text-lg">
+        Explorar Tienda
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="max-w-7xl mx-auto px-4 py-16">
+
+    <!-- PROPUESTA DE VALOR -->
+    <section class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">
+        ¿Por Qué Elegir ECONOMOS?
+      </h2>
+      <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-6">
+        Ofrecemos productos de calidad excepcional, seleccionados cuidadosamente
+        para garantizar tu satisfacción total.
+      </p>
+      <p class="text-gray-500 max-w-2xl mx-auto">
+        Compra con confianza gracias a nuestra garantía y atención personalizada.
+      </p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="bg-white rounded-xl shadow-md p-6 text-center">
+        <i data-lucide="truck" class="w-12 h-12 text-green-600 mx-auto mb-4"></i>
+        <h3 class="font-semibold mb-2">Envío Gratis</h3>
+        <p class="text-sm text-gray-600">Compras mayores a $100</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 text-center">
+        <i data-lucide="award" class="w-12 h-12 text-blue-600 mx-auto mb-4"></i>
+        <h3 class="font-semibold mb-2">Garantía de Calidad</h3>
+        <p class="text-sm text-gray-600">30 días para devoluciones</p>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 text-center">
+        <i data-lucide="trending-up" class="w-12 h-12 text-purple-600 mx-auto mb-4"></i>
+        <h3 class="font-semibold mb-2">Ofertas Especiales</h3>
+        <p class="text-sm text-gray-600">Descuentos exclusivos</p>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="mb-16">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-2">Productos Destacados</h2>
+        <p class="text-gray-600">Los más populares del mes</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Producto -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+               class="h-64 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold mb-2">Producto Premium 1</h3>
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold text-blue-600">$299.99</span>
+              <a href="tienda.html"
+                 class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-sm">
+                Ver más
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+               class="h-64 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold mb-2">Producto Premium 2</h3>
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold text-blue-600">$199.99</span>
+              <a href="tienda.html"
+                 class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-sm">
+                Ver más
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"
+               class="h-64 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold mb-2">Producto Premium 3</h3>
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold text-blue-600">$149.99</span>
+              <a href="tienda.html"
+                 class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-sm">
+                Ver más
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-100 text-gray-700 text-sm py-12">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+      <div>
+        <h4 class="font-semibold mb-2">Acerca de</h4>
+        <ul class="space-y-1">
+          <li>ECONOMOS</li>
+          <li>Investor relations</li>
+          <li>Tendencias</li>
+          <li>Sustentabilidad</li>
+          <li>Blog</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2">Otros sitios</h4>
+        <ul class="space-y-1">
+          <li>Developers</li>
+          <li>Banco ECONOMOS</li>
+          <li>Envíos</li>
+          <li>ECONOMOS Ads</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2">Ayuda</h4>
+        <ul class="space-y-1">
+          <li>Comprar</li>
+          <li>Vender</li>
+          <li>Resolución de problemas</li>
+          <li>Centro de seguridad</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2">Redes sociales</h4>
+        <ul class="space-y-1">
+          <li>X</li>
+          <li>Facebook</li>
+          <li>YouTube</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2">Mi cuenta</h4>
+        <ul class="space-y-1">
+          <li>Ingresa</li>
+          <li>Vender</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2">Suscripciones</h4>
+        <ul class="space-y-1">
+          <li>Meli+</li>
+          <li>Disney+</li>
+          <li>HBO Max</li>
+          <li>Paramount+</li>
+          <li>ViX Premium</li>
+          <li>Universal+</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="text-center text-xs text-gray-500 mt-10">
+      © 2026 ECONOMOS. Todos los derechos reservados.
+    </div>
+  </footer>
+
+ 
+   <script>
+lucide.createIcons();
+
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+const searchButton = document.getElementById("searchButton");
+
+
+const searchIndex = [
+  {
+    title: "Productos",
+    description: "Explora productos premium, kits y combos certificados.",
+    keywords: ["producto", "productos", "premium", "kits", "combos"],
+    url: "productos.html"
+  },
+  {
+    title: "Tienda",
+    description: "Compra productos, revisa ofertas y gestiona tu carrito.",
+    keywords: ["tienda", "comprar", "oferta", "descuento", "carrito"],
+    url: "tienda.html"
+  },
+  {
+    title: "Blog",
+    description: "Artículos, guías y consejos de compra.",
+    keywords: ["blog", "guía", "artículo", "consejos"],
+    url: "blog.html"
+  },
+  {
+    title: "Comunidad",
+    description: "Opiniones y reseñas de clientes.",
+    keywords: ["opiniones", "reseñas", "clientes"],
+    url: "comunidad.html"
+  },
+  {
+    title: "ECONOMOS",
+    description: "Calidad, garantía y envíos gratis.",
+    keywords: ["economos", "garantía", "envío", "calidad"],
+    url: "index.html"
+  },
+  {
+    title: "Recursos",
+    description: "Guías, tutoriales y descargas útiles.",
+    keywords: ["recursos", "guías", "tutoriales", "descargas"],
+    url: "recursos.html"
+  },
+  {
+    title: "Eventos",
+    description: "Talleres, seminarios y notificaciones.",
+    keywords: ["eventos", "talleres", "seminarios", "notificaciones"],
+    url: "eventos.html"
+  },
+  {
+    title: "Galería",
+    description: "Fotos e imágenes de productos y eventos.",
+    keywords: ["galería", "fotos", "imágenes", "multimedia"],
+    url: "galeria.html"
+  },
+  {
+    title: "Novedades de la tienda",
+    description: "Últimos productos y artículos recientes.",
+    keywords: ["novedades", "artículos recientes"],
+    url: "blog.html"
+  },
+  {
+    title: "kit",
+    description: "Encuentra kits y combos de productos certificados.",
+    keywords: ["kit","kits", "combos", "Producto Certificado", "set"],
+    url: "tienda.html"
+  },
+  {
+    title: "Botella",
+    description: "Encuentra botellas y productos relacionados.",
+    keywords: ["botella", "botellas"],
+    url: "tienda.html"
+  }
+];
+
+function ejecutarBusqueda() {
+  const query = searchInput.value.toLowerCase().trim();
+  if (!query) return;
+
+  const matches = searchIndex.filter(item =>
+    item.keywords.some(word => query.includes(word))
+  );
+
+  if (matches.length > 0) {
+    window.location.href = matches[0].url;
+  }
+}
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = "";
+
+  if (!query) {
+    searchResults.classList.add("hidden");
+    return;
+  }
+
+  const matches = searchIndex.filter(item =>
+    item.keywords.some(word => query.includes(word))
+  );
+
+  if (matches.length === 0) {
+    searchResults.innerHTML = `
+      <div class="p-4 text-sm text-gray-500">
+        No se encontraron resultados
+      </div>
+    `;
+    searchResults.classList.remove("hidden");
+    return;
+  }
+
+  matches.forEach(item => {
+    const result = document.createElement("a");
+    result.href = item.url;
+    result.className =
+      "block px-4 py-3 hover:bg-purple-50 border-b last:border-b-0";
+
+    result.innerHTML = `
+      <h4 class="font-semibold text-purple-700 text-sm">
+        ${item.title}
+      </h4>
+      <p class="text-xs text-gray-600">
+        ${item.description}
+      </p>
+    `;
+
+    searchResults.appendChild(result);
+  });
+
+  searchResults.classList.remove("hidden");
+});
+
+// Ocultar resultados al hacer clic fuera
+document.addEventListener("click", (e) => {
+  if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+    searchResults.classList.add("hidden");
+  }
+});
+
+// ENTER (AGREGADO)
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    ejecutarBusqueda();
+  }
+});
+// CLICK LUPA (AGREGADO)
+searchButton.addEventListener("click", () => {
+  ejecutarBusqueda();
+});
+</script>
+
+
+
+</body>
+</html>

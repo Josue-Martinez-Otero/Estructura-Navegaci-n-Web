@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Cuenta | ECONOMOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<div class="min-h-screen py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl p-8 text-white mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold mb-2">¡Hola, María!</h1>
+          <p class="text-purple-100">Bienvenida a tu cuenta de ECONOMOS</p>
+        </div>
+        <div class="text-right">
+          <div class="text-sm text-purple-100 mb-1">Puntos de Lealtad</div>
+          <div class="text-3xl font-bold">1,250</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        📦
+        <div class="text-2xl font-bold text-gray-900">12</div>
+        <div class="text-sm text-gray-600">Pedidos Totales</div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        ❤️
+        <div class="text-2xl font-bold text-gray-900">8</div>
+        <div class="text-sm text-gray-600">Lista de Deseos</div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        📍
+        <div class="text-2xl font-bold text-gray-900">3</div>
+        <div class="text-sm text-gray-600">Direcciones</div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        💳
+        <div class="text-2xl font-bold text-gray-900">2</div>
+        <div class="text-sm text-gray-600">Métodos de Pago</div>
+      </div>
+
+    </div>
+
+    <!-- Account Sections -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+      <a href="perfil.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center mb-4 text-white">👤</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Mi Perfil</h3>
+        <p class="text-gray-600 text-sm">Información personal y preferencias</p>
+      </a>
+
+      <a href="pedidos.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center mb-4 text-white">📦</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Mis Pedidos</h3>
+        <p class="text-gray-600 text-sm">Historial y seguimiento</p>
+      </a>
+
+      <a href="direcciones.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center mb-4 text-white">📍</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Direcciones</h3>
+        <p class="text-gray-600 text-sm">Gestiona tus direcciones</p>
+      </a>
+
+      <a href="pagos.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center mb-4 text-white">💳</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Métodos de Pago</h3>
+        <p class="text-gray-600 text-sm">Tarjetas guardadas</p>
+      </a>
+
+      <a href="deseos.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-pink-600 rounded-lg flex items-center justify-center mb-4 text-white">❤️</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Lista de Deseos</h3>
+        <p class="text-gray-600 text-sm">Productos guardados</p>
+      </a>
+
+      <a href="notificaciones.html" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all p-6">
+        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center mb-4 text-white">🔔</div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Notificaciones</h3>
+        <p class="text-gray-600 text-sm">Preferencias de comunicación</p>
+      </a>
+
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="bg-white rounded-xl shadow-md p-8 mb-8">
+      <h2 class="text-2xl font-semibold text-gray-900 mb-6">Actividad Reciente</h2>
+
+      <div class="space-y-4">
+
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+          <div class="flex items-center space-x-4">
+            📦
+            <div>
+              <h3 class="font-semibold text-gray-900">Pedido #12345 Enviado</h3>
+              <p class="text-sm text-gray-600">Llegará el 17 de Enero</p>
+            </div>
+          </div>
+          <a href="pedidos.html" class="text-blue-600 hover:underline text-sm font-medium">Ver Detalles</a>
+        </div>
+
+        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+          <div class="flex items-center space-x-4">
+            ❤️
+            <div>
+              <h3 class="font-semibold text-gray-900">Producto en oferta</h3>
+              <p class="text-sm text-gray-600">Un artículo bajó de precio</p>
+            </div>
+          </div>
+          <a href="deseos.html" class="text-blue-600 hover:underline text-sm font-medium">Ver Producto</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Settings & Logout -->
+    <div class="flex justify-between items-center">
+      <a href="error404.html" class="flex items-center space-x-2 text-gray-700 hover:text-gray-900">
+        ⚙️ <span class="font-medium">Configuración de Cuenta</span>
+      </a>
+      <a href="login.html" class="flex items-center space-x-2 text-red-600 hover:text-red-700">
+        🚪 <span class="font-medium">Cerrar Sesión</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

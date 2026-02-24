@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-20">
+
+      <a href="index.html" class="flex items-center">
+        <img src="images/Captura de pantalla 2026-01-13 165151.png" alt="ECONOMOS" class="h-14">
+      </a>
+
+      <div class="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <a href="eventos.html" class="hover:text-purple-600">Eventos</a>
+        <a href="tienda.html" class="text-purple-600 font-semibold">Tienda</a>
+        <a href="comunidad.html" class="hover:text-purple-600">Comunidad</a>
+        <a href="productos.html" class="hover:text-purple-600">Productos</a>
+        <a href="recursos.html" class="hover:text-purple-600">Recursos</a>
+        <a href="galeria.html" class="hover:text-purple-600">Galería</a>
+        <a href="blog.html" class="hover:text-purple-600">Blog</a>
+      </div>
+      <!-- BUSCADOR -->
+      <div class="relative hidden md:block w-72">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar en ECONOMOS..."
+          class="w-full pl-4 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 text-sm"
+        />
+        <!-- BOTÓN LUPA (AGREGADO) -->
+          <button
+            id="searchButton"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-purple-600"
+            title="Buscar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg"
+       class="w-4 h-4"
+       fill="none"
+       viewBox="0 0 24 24"
+       stroke="currentColor"
+       stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round"
+          d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+  </svg>
+          </button>
+        <!-- Resultados del buscador -->
+        <div
+          id="searchResults"
+          class="absolute left-0 right-0 mt-2 bg-white border rounded-lg shadow-lg hidden z-50"
+        ></div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="cuenta.html" class="hover:text-purple-600">Usuario</a>
+        <a href="carrito.html" class="bg-purple-600 text-white px-4 py-2 rounded-lg">
+          🛒 Carrito
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto p-6">
+  <!-- BREADCRUMBS (MISMO PATRÓN QUE TIENDA) -->
+  <nav class="breadcrumbs">
+    <a href="index.html">Inicio</a>
+    <span>/</span>
+    <a href="tienda.html">Tienda</a>
+    <span>/</span>
+    <span class="current">Todos los productos</span>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="text-center mb-10">
+    <h1 class="text-4xl font-bold mb-2">Todos los Productos</h1>
+    <p class="text-gray-600">Explora nuestro catálogo ecológico</p>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="bg-white p-6 rounded-lg shadow-md mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+
+      <input id="searchInput" placeholder="Buscar producto..."
+        class="border px-4 py-2 rounded-md">
+
+      <select id="categoryFilter" class="border px-4 py-2 rounded-md">
+        <option value="all">Categoría</option>
+        <option>Energía</option>
+        <option>Hogar</option>
+        <option>Jardín</option>
+        <option>Accesorios</option>
+        <option>Iluminación</option>
+      </select>
+
+      <select id="priceFilter" class="border px-4 py-2 rounded-md">
+        <option value="all">Precio</option>
+        <option value="0-50">Menos $50</option>
+        <option value="50-150">$50 - $150</option>
+        <option value="150+">Más $150</option>
+      </select>
+
+      <select id="ratingFilter" class="border px-4 py-2 rounded-md">
+        <option value="all">Rating</option>
+        <option value="4">4+ ⭐</option>
+        <option value="4.5">4.5+ ⭐</option>
+      </select>
+
+      <select id="stockFilter" class="border px-4 py-2 rounded-md">
+        <option value="all">Disponibilidad</option>
+        <option value="true">Disponible</option>
+        <option value="false">No disponible</option>
+      </select>
+
+      <div class="flex gap-2">
+        <button onclick="applyFilters()"
+          class="bg-green-600 text-white px-4 py-2 rounded-md w-full">
+          Buscar
+        </button>
+        <button onclick="clearFilters()"
+          class="bg-gray-300 px-4 py-2 rounded-md w-full">
+          Limpiar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID -->
+  <section>
+    <div id="productsGrid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+</main>
+
+<script>
+const products = [
+  { name:"Kit Solar Portátil",price:149.99,rating:4.9,reviews:234,category:"Energía",inStock:true,image:"https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600"},
+  { name:"Panel Solar Flexible",price:199.99,rating:4.9,reviews:123,category:"Energía",inStock:false,image:"https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600"},
+  { name:"Panel Solar EcoWatt 150W",price:249.99,rating:4.8,reviews:210,category:"Energía",inStock:true,image:"https://images.unsplash.com/photo-1584277261846-c6a1672ed979?w=600"},
+  { name:"Lámpara LED Solar",price:39.99,rating:4.5,reviews:345,category:"Iluminación",inStock:true,image:"https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600"},
+  { name:"Botella Reutilizable Premium",price:29.99,rating:4.8,reviews:456,category:"Hogar",inStock:true,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600"},
+  { name:"Compostador Doméstico",price:89.99,rating:4.7,reviews:189,category:"Jardín",inStock:true,image:"https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600"},
+  { name:"Bolsas Ecológicas (5pz)",price:19.99,rating:4.6,reviews:678,category:"Accesorios",inStock:true,image:"https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=600"}
+];
+
+const grid = document.getElementById("productsGrid");
+
+function renderProducts(list){
+  grid.innerHTML="";
+  if(!list.length){
+    grid.innerHTML="<p class='col-span-full text-center text-gray-500'>No se encontraron productos</p>";
+    return;
+  }
+  list.forEach(p=>{
+    grid.innerHTML+=`
+    <article class="bg-white rounded-lg shadow-md overflow-hidden">
+      <img src="${p.image}" class="h-64 w-full object-cover">
+      <div class="p-5">
+        <h3 class="font-semibold text-lg">${p.name}</h3>
+        <p class="text-sm">⭐ ${p.rating} (${p.reviews})</p>
+        <div class="flex justify-between items-center mt-4">
+          <span class="text-xl font-bold">$${p.price}</span>
+          <span class="${p.inStock?'text-green-600':'text-red-500'} font-semibold">
+            ${p.inStock?'Disponible':'No disponible'}
+          </span>
+        </div>
+      </div>
+    </article>`;
+  });
+}
+
+function applyFilters(){
+  let f=[...products];
+  const t=searchInput.value.toLowerCase();
+  if(t) f=f.filter(p=>p.name.toLowerCase().includes(t));
+  if(categoryFilter.value!=="all") f=f.filter(p=>p.category===categoryFilter.value);
+  if(ratingFilter.value!=="all") f=f.filter(p=>p.rating>=ratingFilter.value);
+  if(stockFilter.value!=="all") f=f.filter(p=>String(p.inStock)===stockFilter.value);
+  renderProducts(f);
+}
+
+function clearFilters(){
+  document.querySelectorAll("input,select").forEach(e=>e.value="all");
+  searchInput.value="";
+  renderProducts(products);
+}
+
+renderProducts(products);
+
+   
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+const searchButton = document.getElementById("searchButton");
+
+
+const searchIndex = [
+  {
+    title: "Productos",
+    description: "Explora productos premium, kits y combos certificados.",
+    keywords: ["producto", "productos", "premium", "kits", "combos"],
+    url: "productos.html"
+  },
+  {
+    title: "Tienda",
+    description: "Compra productos, revisa ofertas y gestiona tu carrito.",
+    keywords: ["tienda", "comprar", "oferta", "descuento", "carrito"],
+    url: "tienda.html"
+  },
+  {
+    title: "Blog",
+    description: "Artículos, guías y consejos de compra.",
+    keywords: ["blog", "guía", "artículo", "consejos"],
+    url: "blog.html"
+  },
+  {
+    title: "Comunidad",
+    description: "Opiniones y reseñas de clientes.",
+    keywords: ["opiniones", "reseñas", "clientes", "comunidad", "experiencias"],
+    url: "comunidad.html"
+  },
+  {
+    title: "ECONOMOS",
+    description: "Calidad, garantía y envíos gratis.",
+    keywords: ["economos", "garantía", "envío", "calidad"],
+    url: "index.html"
+  },
+  {
+    title: "Recursos",
+    description: "Guías, tutoriales y descargas útiles.",
+    keywords: ["recursos", "guías", "tutoriales", "descargas"],
+    url: "recursos.html"
+  },
+  {
+    title: "Eventos",
+    description: "Talleres, seminarios y notificaciones.",
+    keywords: ["eventos", "talleres", "seminarios", "notificaciones"],
+    url: "eventos.html"
+  },
+  {
+    title: "Galería",
+    description: "Fotos e imágenes de productos y eventos.",
+    keywords: ["galería", "fotos", "imágenes", "multimedia"],
+    url: "galeria.html"
+  },
+  {
+    title: "Novedades de la tienda",
+    description: "Últimos productos y artículos recientes.",
+    keywords: ["novedades", "artículos recientes"],
+    url: "blog.html"
+  },
+  {
+    title: "kit",
+    description: "Encuentra kits y combos de productos certificados.",
+    keywords: ["kit","kits", "combos", "Producto Certificado", "set"],
+    url: "tienda.html"
+  },
+  {
+    title: "Botella",
+    description: "Encuentra botellas y productos relacionados.",
+    keywords: ["botella", "botellas"],
+    url: "tienda.html"
+  }
+];
+
+function ejecutarBusqueda() {
+  const query = searchInput.value.toLowerCase().trim();
+  if (!query) return;
+
+  const matches = searchIndex.filter(item =>
+    item.keywords.some(word => query.includes(word))
+  );
+
+  if (matches.length > 0) {
+    window.location.href = matches[0].url;
+  }
+}
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase().trim();
+  searchResults.innerHTML = "";
+
+  if (!query) {
+    searchResults.classList.add("hidden");
+    return;
+  }
+
+  const matches = searchIndex.filter(item =>
+    item.keywords.some(word => query.includes(word))
+  );
+
+  if (matches.length === 0) {
+    searchResults.innerHTML = `
+      <div class="p-4 text-sm text-gray-500">
+        No se encontraron resultados
+      </div>
+    `;
+    searchResults.classList.remove("hidden");
+    return;
+  }
+
+  matches.forEach(item => {
+    const result = document.createElement("a");
+    result.href = item.url;
+    result.className =
+      "block px-4 py-3 hover:bg-purple-50 border-b last:border-b-0";
+
+    result.innerHTML = `
+      <h4 class="font-semibold text-purple-700 text-sm">
+        ${item.title}
+      </h4>
+      <p class="text-xs text-gray-600">
+        ${item.description}
+      </p>
+    `;
+
+    searchResults.appendChild(result);
+  });
+
+  searchResults.classList.remove("hidden");
+});
+
+// Ocultar resultados al hacer clic fuera
+document.addEventListener("click", (e) => {
+  if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+    searchResults.classList.add("hidden");
+  }
+});
+
+// ENTER (AGREGADO)
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    ejecutarBusqueda();
+  }
+});
+// CLICK LUPA (AGREGADO)
+searchButton.addEventListener("click", () => {
+  ejecutarBusqueda();
+});
+</script>
+
+</body>
+</html>

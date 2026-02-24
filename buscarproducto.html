@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar | ECONOMOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <a href="index.html" class="font-bold text-xl text-purple-600">ECONOMOS</a>
+    <a href="index.html" class="text-sm text-gray-600 hover:text-purple-600">← Volver</a>
+  </div>
+</header>
+
+<!-- CONTENIDO -->
+<main class="max-w-7xl mx-auto px-4 py-10">
+
+  <!-- TITULO -->
+  <section class="text-center mb-10">
+    <i data-lucide="search" class="w-14 h-14 mx-auto text-purple-600 mb-4"></i>
+    <h1 class="text-4xl font-bold mb-2">Buscador Avanzado</h1>
+    <p class="text-gray-600">
+      Productos, categorías, ofertas, opiniones, blogs y guías en un solo lugar
+    </p>
+  </section>
+
+  <!-- BUSCADOR -->
+  <section class="bg-white rounded-xl shadow p-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+      <input id="searchInput" type="text"
+        placeholder="Buscar..."
+        class="col-span-2 px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-500">
+
+      <select id="typeFilter" class="px-4 py-3 border rounded-lg">
+        <option value="todos">Todos</option>
+        <option value="producto">Productos</option>
+        <option value="servicio">Servicios</option>
+        <option value="blog">Blog</option>
+        <option value="guia">Guía</option>
+        <option value="oferta">Oferta</option>
+        <option value="opinion">Opinión</option>
+      </select>
+
+      <button onclick="buscar()"
+        class="bg-purple-600 text-white rounded-lg px-6 py-3 hover:bg-purple-700">
+        Buscar
+      </button>
+
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="resultsSection" class="bg-white rounded-xl shadow p-8">
+    <div id="results" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+    <div id="noResults" class="hidden text-center py-16 text-gray-500">
+      <i data-lucide="search-x" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+      <h3 class="text-xl font-semibold mb-2">No se encontraron resultados</h3>
+      <p>Intenta con otra palabra o cambia los filtros</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- SCRIPT -->
+<script>
+lucide.createIcons();
+
+/* BASE DE DATOS CENTRAL */
+const data = [
+  {
+    name: "Auriculares Inalámbricos",
+    type: "producto",
+    text: "Auriculares bluetooth con cancelación de ruido",
+    page: "productos.html"
+  },
+  {
+    name: "Laptop Profesional",
+    type: "producto",
+    text: "Laptop ideal para trabajo y estudio",
+    page: "productos.html"
+  },
+  {
+    name: "Oferta Electrónica",
+    type: "oferta",
+    text: "Descuentos especiales en tecnología",
+    page: "tienda.html"
+  },
+  {
+    name: "Servicio Técnico",
+    type: "servicio",
+    text: "Instalación y soporte profesional",
+    page: "servicios.html"
+  },
+  {
+    name: "Guía de Compra",
+    type: "guia",
+    text: "Cómo elegir el mejor producto",
+    page: "blog.html"
+  },
+  {
+    name: "Opinión de Usuarios",
+    type: "opinion",
+    text: "Reseñas reales de clientes",
+    page: "comunidad.html"
+  },
+  {
+    name: "Blog de Tecnología",
+    type: "blog",
+    text: "Noticias y artículos tecnológicos",
+    page: "blog.html"
+  }
+];
+
+function buscar() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const type = document.getElementById("typeFilter").value;
+  const resultsContainer = document.getElementById("results");
+  const noResults = document.getElementById("noResults");
+
+  resultsContainer.innerHTML = "";
+
+  if (!query) {
+    noResults.classList.remove("hidden");
+    return;
+  }
+
+  const filtered = data.filter(item => {
+    const matchesText =
+      item.name.toLowerCase().includes(query) ||
+      item.text.toLowerCase().includes(query);
+
+    const matchesType =
+      type === "todos" || item.type === type;
+
+    return matchesText && matchesType;
+  });
+
+  if (filtered.length === 0) {
+    noResults.classList.remove("hidden");
+    return;
+  }
+
+  noResults.classList.add("hidden");
+
+  filtered.forEach(item => {
+    resultsContainer.innerHTML += `
+      <a href="${item.page}"
+         class="border rounded-lg p-5 hover:shadow-lg transition block">
+        <span class="text-xs uppercase text-purple-600 font-semibold">
+          ${item.type}
+        </span>
+        <h3 class="font-semibold text-lg mt-2">${item.name}</h3>
+        <p class="text-sm text-gray-600 mt-1">${item.text}</p>
+      </a>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

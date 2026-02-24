@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crear Cuenta | ECONOMOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-purple-50 via-white to-pink-50 py-12 px-4">
+
+  <div class="max-w-md mx-auto">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <img src="images/Captura de pantalla 2026-01-13 165151.png" alt="ECONOMOS" class="h-20 mx-auto mb-4">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Crear Cuenta</h1>
+      <p class="text-gray-600">
+        Únete a ECONOMOS y disfruta de beneficios exclusivos
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+
+      <form id="registerForm" class="space-y-5">
+
+        <!-- Nombre -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Nombre Completo *
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+            <input
+              type="text"
+              id="name"
+              required
+              minlength="3"
+              placeholder="Juan Pérez"
+              class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 transition-colors"
+            >
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="nameError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Nombre inválido</p>
+                <p class="text-red-600 text-xs mt-1">El nombre debe contener al menos 3 caracteres.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Correo Electrónico *
+          </label>
+          <div class="relative">
+            <i data-lucide="mail" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+            <input
+              type="email"
+              id="email"
+              required
+              placeholder="tu@email.com"
+              class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 transition-colors"
+            >
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="emailError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Correo inválido</p>
+                <p class="text-red-600 text-xs mt-1">Por favor, ingresa un correo electrónico válido (ej: ejemplo@correo.com).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Teléfono *
+          </label>
+          <div class="relative">
+            <i data-lucide="phone" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+            <input
+              type="tel"
+              id="phone"
+              required
+              placeholder="10 dígitos"
+              class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 transition-colors"
+            >
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="phoneError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Teléfono inválido</p>
+                <p class="text-red-600 text-xs mt-1">Debes ingresar exactamente 10 dígitos (ej: 5551234567).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Contraseña *
+          </label>
+          <div class="relative">
+            <i data-lucide="lock" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+            <input
+              type="password"
+              id="password"
+              required
+              minlength="8"
+              placeholder="Mínimo 8 caracteres"
+              class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 transition-colors"
+            >
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="passwordError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Contraseña muy corta</p>
+                <p class="text-red-600 text-xs mt-1">La contraseña debe tener al menos 8 caracteres para mayor seguridad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Confirmar Contraseña *
+          </label>
+          <div class="relative">
+            <i data-lucide="lock" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+            <input
+              type="password"
+              id="confirmPassword"
+              required
+              placeholder="Repite tu contraseña"
+              class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 transition-colors"
+            >
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="confirmError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Las contraseñas no coinciden</p>
+                <p class="text-red-600 text-xs mt-1">Verifica que ambas contraseñas sean idénticas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verificación Matemática -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Operación Matemática *
+          </label>
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
+            <p class="text-blue-900 font-semibold text-center mb-3">
+              ¿Cuánto es <span id="num1" class="text-blue-700">5</span> + <span id="num2" class="text-blue-700">3</span>?
+            </p>
+            <div class="relative">
+              <i data-lucide="calculator" class="absolute left-3 top-3 w-5 h-5 text-gray-400"></i>
+              <input
+                type="number"
+                id="mathAnswer"
+                required
+                placeholder="Ingresa el resultado"
+                class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition-colors"
+              >
+            </div>
+          </div>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 rounded" id="mathError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Respuesta incorrecta</p>
+                <p class="text-red-600 text-xs mt-1">Por favor, resuelve correctamente la operación matemática.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <input type="checkbox" id="terms" required
+            class="mt-1 w-4 h-4 text-purple-600 border-gray-300 rounded">
+          <label class="ml-2 text-sm text-gray-600">
+            Acepto los
+            <a href="/galeria/redes-legales.html" class="text-purple-600 hover:underline">
+              términos y condiciones
+            </a>
+            y la
+            <a href="/galeria/politica-privacidad.html" class="text-purple-600 hover:underline">
+              política de privacidad
+            </a>
+          </label>
+          <div class="hidden bg-red-50 border-l-4 border-red-500 p-3 mt-2 rounded" id="termsError">
+            <div class="flex items-start gap-2">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-red-700 font-semibold text-sm">Debes aceptar los términos</p>
+                <p class="text-red-600 text-xs mt-1">Es necesario aceptar los términos y condiciones para continuar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Button -->
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg"
+        >
+          Crear Cuenta
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Benefits -->
+    <div class="bg-purple-50 rounded-lg p-6 mb-6">
+      <h3 class="font-semibold text-gray-900 mb-4">
+        Beneficios de tener una cuenta:
+      </h3>
+      <ul class="space-y-2 text-sm text-gray-700">
+        <li>✓ Envío gratis en tu primera compra</li>
+        <li>✓ 5% de devolución en todas tus compras</li>
+        <li>✓ Acceso anticipado a ofertas exclusivas</li>
+        <li>✓ Seguimiento fácil de pedidos</li>
+      </ul>
+    </div>
+
+    <!-- Login Link -->
+    <div class="text-center">
+      <p class="text-gray-600">
+        ¿Ya tienes cuenta?
+        <a href="/login.html" class="text-purple-600 hover:underline font-semibold">
+          Inicia sesión
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      const phoneRegex = /^[0-9]{10}$/;
+
+      function show(id, input) {
+        const error = document.getElementById(id);
+        if (error) {
+          error.classList.remove("hidden");
+          if (input) {
+            input.classList.add("border-red-500", "border-2", "bg-red-50");
+            input.classList.remove("border-green-500", "border-green-100");
+          }
+        }
+        valid = false;
+      }
+
+      function hide(id, input) {
+        const error = document.getElementById(id);
+        if (error) {
+          error.classList.add("hidden");
+          if (input) {
+            input.classList.remove("border-red-500", "border-2", "bg-red-50");
+            input.classList.add("border-green-500", "border-green-100");
+          }
+        }
+      }
+
+      // Agregar validación en tiempo real
+      document.getElementById("name").addEventListener("input", function() {
+        if (this.value.length >= 3) {
+          hide("nameError", this);
+        }
+      });
+      
+      document.getElementById("email").addEventListener("input", function() {
+        if (this.checkValidity()) {
+          hide("emailError", this);
+        }
+      });
+      
+      document.getElementById("phone").addEventListener("input", function() {
+        const phoneRegex = /^[0-9]{10}$/;
+        if (phoneRegex.test(this.value)) {
+          hide("phoneError", this);
+        }
+      });
+      
+      document.getElementById("password").addEventListener("input", function() {
+        if (this.value.length >= 8) {
+          hide("passwordError", this);
+        }
+        const confirm = document.getElementById("confirmPassword");
+        if (confirm.value && this.value === confirm.value) {
+          hide("confirmError", confirm);
+        }
+      });
+      
+      document.getElementById("confirmPassword").addEventListener("input", function() {
+        const password = document.getElementById("password");
+        if (password.value === this.value && password.value.length >= 8) {
+          hide("confirmError", this);
+        }
+      });
+      
+      document.getElementById("mathAnswer").addEventListener("input", function() {
+        const num1 = parseInt(document.getElementById("num1").textContent);
+        const num2 = parseInt(document.getElementById("num2").textContent);
+        const correctAnswer = num1 + num2;
+        if (parseInt(this.value) === correctAnswer) {
+          hide("mathError", this);
+        }
+      });
+      
+      document.getElementById("terms").addEventListener("change", function() {
+        if (this.checked) {
+          document.getElementById("termsError").classList.add("hidden");
+        }
+      });
+
+      // Validar Nombre
+      const name = document.getElementById("name");
+      if (name.value.trim().length < 3) {
+        show("nameError", name);
+      } else {
+        hide("nameError", name);
+      }
+
+      // Validar Email
+      const email = document.getElementById("email");
+      if (!email.value.trim() || !email.checkValidity()) {
+        show("emailError", email);
+      } else {
+        hide("emailError", email);
+      }
+
+      // Validar Teléfono
+      const phone = document.getElementById("phone");
+      if (!phone.value.trim() || !phoneRegex.test(phone.value)) {
+        show("phoneError", phone);
+      } else {
+        hide("phoneError", phone);
+      }
+
+      // Validar Contraseña
+      const password = document.getElementById("password");
+      if (!password.value || password.value.length < 8) {
+        show("passwordError", password);
+      } else {
+        hide("passwordError", password);
+      }
+
+      // Validar Confirmación de Contraseña
+      const confirm = document.getElementById("confirmPassword");
+      if (!confirm.value || password.value !== confirm.value) {
+        show("confirmError", confirm);
+      } else {
+        hide("confirmError", confirm);
+      }
+
+      // Validar Operación Matemática
+      const num1 = parseInt(document.getElementById("num1").textContent);
+      const num2 = parseInt(document.getElementById("num2").textContent);
+      const correctAnswer = num1 + num2;
+      const mathAnswer = document.getElementById("mathAnswer");
+      if (!mathAnswer.value.trim() || parseInt(mathAnswer.value) !== correctAnswer) {
+        show("mathError", mathAnswer);
+      } else {
+        hide("mathError", mathAnswer);
+      }
+
+      // Validar Términos
+      const terms = document.getElementById("terms");
+      if (!terms.checked) {
+        show("termsError", terms);
+      } else {
+        hide("termsError", terms);
+      }
+
+      if (valid) {
+        alert("Registro exitoso ¡Bienvenido a ECONOMOS!");
+        window.location.href = "/login.html";
+      }
+    });
+  </script>
+
+</body>
+</html>

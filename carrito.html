@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito de Compras</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .breadcrumbs a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .breadcrumbs span {
+      margin: 0 6px;
+      color: #6b7280;
+    }
+
+    .breadcrumbs .current {
+      font-weight: bold;
+      color: #111827;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR (MISMO QUE TIENDA) -->
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-20">
+
+      <a href="index.html" class="flex items-center">
+        <img src="images/Captura de pantalla 2026-01-13 165151.png" alt="ECONOMOS" class="h-14">
+      </a>
+
+      <div class="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <a href="eventos.html" class="hover:text-purple-600">Eventos</a>
+        <a href="tienda.html" class="hover:text-purple-600">Tienda</a>
+        <a href="comunidad.html" class="hover:text-purple-600">Comunidad</a>
+        <a href="productos.html" class="hover:text-purple-600">Productos</a>
+        <a href="recursos.html" class="hover:text-purple-600">Recursos</a>
+        <a href="galeria.html" class="hover:text-purple-600">Galería</a>
+        <a href="blog.html" class="hover:text-purple-600">Blog</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="cuenta.html" class="hover:text-purple-600">Usuario</a>
+        <a href="carrito.html" class="bg-purple-600 text-white px-4 py-2 rounded-lg">
+          🛒 Carrito
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- BREADCRUMBS (MISMO PATRÓN QUE TIENDA) -->
+  <nav class="breadcrumbs">
+    <a href="index.html">Inicio</a>
+    <span>/</span>
+    <a href="tienda.html">Tienda</a>
+    <span>/</span>
+    <span class="current">Carrito de Compras</span>
+  </nav>
+
+  <!-- HEADER -->
+  <section class="text-center mb-12">
+    <i data-lucide="shopping-cart" class="w-16 h-16 text-purple-600 mx-auto mb-4"></i>
+    <h1 class="text-4xl font-bold mb-4">Carrito de Compras</h1>
+    <p class="text-lg text-gray-600">
+      Revisa tus productos y procede al pago
+    </p>
+  </section>
+
+  <!-- CONTENIDO -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- ITEMS -->
+    <div class="lg:col-span-2 space-y-4" id="cart-items"></div>
+
+    <!-- RESUMEN -->
+    <div>
+      <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+        <h2 class="text-xl font-semibold mb-6">Resumen del Pedido</h2>
+
+        <div class="space-y-3 mb-6">
+          <div class="flex justify-between text-gray-600">
+            <span>Subtotal</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Envío</span>
+            <span>$9.99</span>
+          </div>
+          <div class="border-t pt-3 flex justify-between">
+            <span class="font-semibold">Total</span>
+            <span id="total" class="font-semibold text-xl">$0.00</span>
+          </div>
+        </div>
+
+      <a
+        href="error404.html"
+        class="w-full bg-purple-600 text-white py-3 rounded-md font-semibold hover:bg-purple-700 flex items-center justify-center mb-3"
+        >
+        Proceder al Pago
+        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+    </a>
+
+
+        <p class="text-xs text-gray-500 text-center">
+          Envío seguro y protección del comprador
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  const cartItems = [
+    {
+      name: 'Kit Solar Portátil',
+      price: 149.99,
+      quantity: 1,
+      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=200'
+    },
+    {
+      name: 'Botella Reutilizable Premium',
+      price: 29.99,
+      quantity: 2,
+      image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=200'
+    }
+  ];
+
+  const container = document.getElementById('cart-items');
+  const subtotalEl = document.getElementById('subtotal');
+  const totalEl = document.getElementById('total');
+  const shipping = 9.99;
+
+  let subtotal = 0;
+
+  cartItems.forEach(item => {
+    subtotal += item.price * item.quantity;
+
+    container.innerHTML += `
+      <div class="bg-white rounded-lg shadow-md p-6 flex items-center gap-4">
+        <img src="${item.image}" class="w-24 h-24 object-cover rounded-md">
+        <div class="flex-1">
+          <h3 class="font-semibold mb-1">${item.name}</h3>
+          <p class="text-xl font-bold">$${item.price}</p>
+        </div>
+        <span class="font-semibold">x${item.quantity}</span>
+      </div>
+    `;
+  });
+
+  subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  totalEl.textContent = `$${(subtotal + shipping).toFixed(2)}`;
+
+  lucide.createIcons();
+</script>
+
+</body>
+</html>
